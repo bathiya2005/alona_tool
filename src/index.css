@@ -1,0 +1,288 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+/* Force class-based dark mode. Alona never adds a .dark class, so every
+   dark: utility below is permanently inert regardless of OS/browser theme. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Premium Design Tokens as CSS Variables */
+:root {
+  --primary-accent: #4F46E5;
+  --primary-accent-rgb: 79, 70, 229;
+  
+  /* Light Theme Options */
+  --bg-main: #FFFFFF;
+  --bg-secondary: #F6F8FB;
+  --bg-card: #FFFFFF;
+  --text-primary: #111111;
+  --text-secondary: #555555;
+  --text-muted: #888888;
+  --border-color: rgba(17, 17, 17, 0.08);
+  --border-color-hover: rgba(79, 70, 229, 0.4);
+  --card-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.01);
+  --header-bg: rgba(255, 255, 255, 0.8);
+  --glow-shadow: 0 0 15px rgba(79, 70, 229, 0.15);
+}
+
+.dark {
+  /* Dark Theme Options */
+  --bg-main: #050505;
+  --bg-secondary: #0B0B0B;
+  --bg-card: #111111;
+  --text-primary: #FFFFFF;
+  --text-secondary: #BFBFBF;
+  --text-muted: #777777;
+  --border-color: rgba(79, 70, 229, 0.15);
+  --border-color-hover: rgba(79, 70, 229, 0.45);
+  --card-shadow: 0 4px 30px rgba(0, 0, 0, 0.8), inset 0 1px 1px rgba(255, 255, 255, 0.03);
+  --header-bg: rgba(5, 5, 5, 0.8);
+  --glow-shadow: 0 0 20px rgba(79, 70, 229, 0.35);
+}
+
+/* Global Styles overrides */
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(79, 70, 229, 0.25);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(79, 70, 229, 0.6);
+}
+
+/* Custom fine scrollbar for search dropdowns and lists */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(79, 70, 229, 0.3) var(--bg-secondary);
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(79, 70, 229, 0.3);
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(79, 70, 229, 0.6);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 15px rgba(79, 70, 229, 0.25); }
+  50% { box-shadow: 0 0 25px rgba(79, 70, 229, 0.55); }
+}
+
+@keyframes borderRotate {
+  0% { border-color: rgba(79, 70, 229, 0.15); }
+  50% { border-color: rgba(79, 70, 229, 0.6); }
+  100% { border-color: rgba(79, 70, 229, 0.15); }
+}
+
+@keyframes floatBlob {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-15px) scale(1.05); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2s infinite ease-in-out;
+}
+
+.animate-float-blob {
+  animation: floatBlob 6s infinite ease-in-out;
+}
+
+/* Premium Glow Utilities */
+.neon-glow-hover {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.neon-glow-hover:hover {
+  box-shadow: 0 0 20px rgba(79, 70, 229, 0.45);
+  border-color: rgba(79, 70, 229, 0.6) !important;
+  transform: translateY(-4px);
+}
+
+.neon-glow-active {
+  box-shadow: 0 0 20px rgba(79, 70, 229, 0.45);
+  border-color: rgba(79, 70, 229, 0.6) !important;
+}
+
+.neon-text-glow {
+  text-shadow: 0 0 10px rgba(79, 70, 229, 0.3);
+}
+
+/* Print Stylesheet for PDF/Print Tools (PRESERVED EXTREMELY PRECISELY) */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 12pt !important;
+  }
+  
+  header, 
+  footer, 
+  aside, 
+  nav, 
+  #breadcrumbs, 
+  #breadcrumbs-nav,
+  .no-print, 
+  button, 
+  .theme-toggle,
+  .sidebar-container,
+  .editor-controls,
+  .tips-panel,
+  .back-to-top {
+    display: none !important;
+  }
+
+  main, 
+  #primary-layout, 
+  #workspace-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  #invoice-printable, 
+  #resume-printable,
+  .printable-document {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 6mm !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: white !important;
+    overflow: visible !important;
+  }
+
+  input, textarea, select {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    resize: none !important;
+    color: #000000 !important;
+    outline: none !important;
+  }
+
+  .page-break-avoid {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+}
+
+/* Sliding Marquee Ribbons styling rewritten for elegant dark neon */
+@keyframes slideMarquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-33.3333%); }
+}
+
+.hero-sliding-marquee {
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+}
+
+.marquee-track {
+  display: inline-block;
+  animation: slideMarquee 25s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track span {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  margin: 0 20px;
+  color: var(--text-secondary);
+}
+
+.marquee-track .free-highlight {
+  color: #4F46E5 !important;
+  text-shadow: 0 0 10px rgba(79, 70, 229, 0.4);
+}
+
+/* Slide Down Curve */
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide-down {
+  animation: slideDown 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Universal text visibility and bold styling for all input/textarea/select elements */
+input, textarea, select {
+  font-family: "Poppins", "Inter", var(--font-sans), sans-serif !important;
+  font-weight: 700 !important; /* Bold */
+  color: #000000 !important; /* Pure Black text default for extreme visibility */
+}
+
+/* In dark mode, ensure input values inside standard styled containers remain highly visible */
+.dark input:not([class*="bg-white"]):not([class*="bg-gray-50"]), 
+.dark textarea:not([class*="bg-white"]):not([class*="bg-gray-50"]), 
+.dark select:not([class*="bg-white"]):not([class*="bg-gray-50"]) {
+  color: #ffffff !important;
+}
+
+/* Force dark mode inputs with explicit white or gray background colors to retain black text for readability */
+.dark input[class*="bg-white"],
+.dark textarea[class*="bg-white"],
+.dark select[class*="bg-white"],
+.dark input[class*="bg-gray-50"],
+.dark textarea[class*="bg-gray-50"],
+.dark select[class*="bg-gray-50"] {
+  color: #000000 !important;
+}

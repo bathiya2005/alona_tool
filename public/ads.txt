@@ -1,0 +1,7 @@
+# AdSense authorized sellers file.
+# After you get your AdSense Publisher ID (ca-pub-XXXXXXXXXXXXXXXX),
+# replace the ID below with your real one. This file MUST be served
+# at https://www.alona.lk/ads.txt exactly (Vite already does this
+# automatically since it lives in /public).
+#
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
